@@ -29,6 +29,7 @@
     "drizzle-orm": "0.45.4",
     "next": "16.4.5",
     "pg": "^8.13.1",
+    "pleasenobugs": "^0.5.0",
     "qrcode": "^1.5.4",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",

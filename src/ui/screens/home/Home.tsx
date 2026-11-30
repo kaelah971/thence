@@ -36,6 +36,7 @@ import { useActivityData } from "@/ui/lib/data";
 import { signOutEverywhere, useSession } from "@/ui/lib/session";
 import { usePreviewMode, useSetupName } from "@/ui/lib/stores";
 import { useWallet } from "@/ui/lib/wallet";
+import { feedbackConfigured, openFeedback } from "@/ui/lib/feedback";
 import styles from "./home.module.css";
 
 export function Home(): React.JSX.Element {
@@ -235,6 +236,22 @@ export function Home(): React.JSX.Element {
               <span className={styles.infoHint}>{copied === "mail" ? "Email copied" : "kaelah679@gmail.com · tap to copy"}</span>
             </span>
           </button>
+          {feedbackConfigured && (
+            <button
+              type="button"
+              className={styles.infoRow}
+              onClick={() => {
+                setInfoOpen(false);
+                void openFeedback();
+              }}
+            >
+              <Icon name="chat" size={20} />
+              <span className={styles.infoText}>
+                <span className={styles.infoName}>Send feedback</span>
+                <span className={styles.infoHint}>Report a bug, share an idea, or leave a review</span>
+              </span>
+            </button>
+          )}
         </div>
       </Sheet>
 
