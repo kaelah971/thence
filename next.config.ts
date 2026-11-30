@@ -19,10 +19,22 @@ if (!process.env.NEXT_PUBLIC_THENCE_BUILD_REF) {
  */
 const distDir = (process.env.THENCE_NEXT_DIST_DIR ?? "").trim();
 
+/**
+ * Feedback board (PleaseNoBugs) API. The board runs as its own small service
+ * on loopback; the app proxies it under the same origin so the mini app never
+ * needs a second hostname (and no CORS). Unset = no proxy, and the entry point
+ * is hidden because NEXT_PUBLIC_PNB_SERVER is unset too.
+ */
+const feedbackOrigin = (process.env.THENCE_FEEDBACK_ORIGIN ?? "").trim().replace(/\/+$/, "");
+
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
   ...(distDir === ".next-e2e" ? { distDir } : {}),
+  async rewrites() {
+    if (!feedbackOrigin) return [];
+    return [{ source: "/feedback/v1/:path*", destination: `${feedbackOrigin}/v1/:path*` }];
+  },
 };
 
 export default nextConfig;
